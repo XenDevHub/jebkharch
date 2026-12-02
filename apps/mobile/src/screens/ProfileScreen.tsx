@@ -24,7 +24,7 @@ export default function ProfileScreen({ navigation }: Props) {
   const { invalidateProfile } = useInvalidateQueries();
 
   // ── Cached queries — instant display, no loading flash ──
-  const { data: profile, isLoading: profileLoading } = useProfile();
+  const { data: profile } = useProfile();
   const { data: balance } = useWalletBalance();
 
   const [phone, setPhone] = useState<string>('');
@@ -42,8 +42,9 @@ export default function ProfileScreen({ navigation }: Props) {
       invalidateProfile();
       setShowAvatarModal(false);
       Alert.alert('Success', 'Avatar updated! Looking sharp! ✨');
-    } catch (e: any) {
-      Alert.alert('Error', e.response?.data?.message || 'Failed to update avatar');
+    } catch (e: unknown) {
+      const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
+      Alert.alert('Error', msg || 'Failed to update avatar');
     } finally {
       setSavingAvatar(false);
     }
@@ -74,8 +75,9 @@ export default function ProfileScreen({ navigation }: Props) {
       Alert.alert('Success', 'Profile updated successfully! 🎉');
       setIsEditing(false);
       invalidateProfile(); // refresh cache
-    } catch (e: any) {
-      Alert.alert('Error', e.response?.data?.message || 'Update failed');
+    } catch (e: unknown) {
+      const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
+      Alert.alert('Error', msg || 'Update failed');
     }
   };
 
@@ -203,7 +205,7 @@ export default function ProfileScreen({ navigation }: Props) {
                 {profile?.team ? (
                   <TouchableOpacity
                     style={styles.clanProfilePill}
-                    onPress={() => navigation.navigate('Teams' as any)}
+                    onPress={() => navigation.navigate('Teams')}
                   >
                     <Ionicons name="shield-checkmark" size={13} color="#34d399" />
                     <Text style={styles.clanProfilePillText}>Clan: {profile.team.name} • {profile.team.score} 🏆</Text>
@@ -350,15 +352,18 @@ export default function ProfileScreen({ navigation }: Props) {
               'Use 200 Coins to buy a streak freeze? It will automatically protect your streak if you miss a day.',
               [
                 { text: 'Cancel', style: 'cancel' },
-                { text: 'Buy (200 🪙)', onPress: async () => {
-                  try {
-                    await api.streak.buyFreeze();
-                    Alert.alert('Zabardast! 🧊', 'Streak freeze khareed liya gaya hai!');
-                    invalidateProfile();
-                  } catch (e: any) {
-                    Alert.alert('Error', e.response?.data?.message || 'Failed to buy freeze');
+                {
+                  text: 'Buy (200 🪙)', onPress: async () => {
+                    try {
+                      await api.streak.buyFreeze();
+                      Alert.alert('Zabardast! 🧊', 'Streak freeze khareed liya gaya hai!');
+                      invalidateProfile();
+                    } catch (e: unknown) {
+                      const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
+                      Alert.alert('Error', msg || 'Failed to buy freeze');
+                    }
                   }
-                } },
+                },
               ]
             );
           }}>
