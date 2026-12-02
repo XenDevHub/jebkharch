@@ -93,7 +93,8 @@ export default function WalletScreen({ navigation }: Props) {
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior="padding"
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
     >
       <LinearGradient colors={['#070d1a', '#091a14', '#070d1a']} style={StyleSheet.absoluteFill} />
 
@@ -111,7 +112,11 @@ export default function WalletScreen({ navigation }: Props) {
         </TouchableOpacity>
       </Animated.View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+      >
         {/* Balance Card */}
         <Animated.View entering={FadeInDown.delay(150).springify()} style={styles.balanceCardWrapper}>
           <LinearGradient

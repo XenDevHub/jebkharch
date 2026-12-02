@@ -1,6 +1,6 @@
 // src/screens/ProfileScreen.tsx
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Alert, TextInput, RefreshControl, Image } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Alert, TextInput, RefreshControl, Image, KeyboardAvoidingView, Platform } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../navigation/AppNavigator';
@@ -112,7 +112,11 @@ export default function ProfileScreen({ navigation }: Props) {
   const displayBalance = balance ?? profile?.coins ?? 0;
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior="padding"
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+    >
       <LinearGradient colors={['#070d1a', '#0a1728', '#070d1a']} style={StyleSheet.absoluteFill} />
 
       {/* Header */}
@@ -129,6 +133,7 @@ export default function ProfileScreen({ navigation }: Props) {
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
       >
         {/* User Card */}
@@ -390,7 +395,7 @@ export default function ProfileScreen({ navigation }: Props) {
       />
 
       <BottomNav active="Profile" navigation={navigation} />
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 

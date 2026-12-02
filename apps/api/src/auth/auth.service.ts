@@ -200,9 +200,10 @@ export class AuthService {
 
     // Validate referral code (if provided)
     let referrer: { id: string } | null = null;
-    if (dto.referralCode) {
+    const cleanReferralCode = dto.referralCode?.trim().toUpperCase();
+    if (cleanReferralCode) {
       referrer = await this.prisma.user.findFirst({
-        where: { referralCode: dto.referralCode.toUpperCase() },
+        where: { referralCode: cleanReferralCode },
         select: { id: true },
       });
       if (!referrer) {

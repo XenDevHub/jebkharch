@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   View, Text, StyleSheet, TouchableOpacity, TextInput,
-  ActivityIndicator, Clipboard, Alert, KeyboardAvoidingView, Platform,
+  ActivityIndicator, Clipboard, Alert, KeyboardAvoidingView, Platform, ScrollView,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -126,7 +126,8 @@ export default function ChallengeLobbyScreen({ navigation }: any) {
 
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      behavior="padding"
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
       style={styles.container}
     >
       <LinearGradient colors={['#070d1a', '#0a1728', '#070d1a']} style={StyleSheet.absoluteFill} />
@@ -140,7 +141,11 @@ export default function ChallengeLobbyScreen({ navigation }: any) {
         <View style={{ width: 40 }} />
       </View>
 
-      <View style={styles.content}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
         {loading ? (
           <View style={styles.center}>
             <ActivityIndicator size="large" color={colors.primary} />
@@ -214,7 +219,7 @@ export default function ChallengeLobbyScreen({ navigation }: any) {
             </Animated.View>
           </View>
         )}
-      </View>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }
@@ -230,7 +235,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceVariant, justifyContent: 'center', alignItems: 'center',
   },
   headerTitle: { ...typography.headlineSm, color: colors.white },
-  content: { flex: 1, padding: spacing.lg, justifyContent: 'center' },
+  content: { flexGrow: 1, padding: spacing.lg, justifyContent: 'center' },
   center: { alignItems: 'center', gap: spacing.md },
   loadingText: { ...typography.bodyMd, color: colors.onSurfaceVariant },
   

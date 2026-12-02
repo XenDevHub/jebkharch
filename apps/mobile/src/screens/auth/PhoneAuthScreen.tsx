@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, StyleSheet, TextInput, TouchableOpacity,
-  KeyboardAvoidingView, Platform, ActivityIndicator, Dimensions,
+  KeyboardAvoidingView, Platform, ActivityIndicator, Dimensions, ScrollView,
 } from 'react-native';
 import Animated, {
   FadeInDown, FadeInUp,
@@ -131,8 +131,8 @@ export default function PhoneAuthScreen({ navigation }: Props) {
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
+      behavior="padding"
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
     >
       <LinearGradient
         colors={['#070d1a', '#091520', '#070d1a']}
@@ -145,7 +145,12 @@ export default function PhoneAuthScreen({ navigation }: Props) {
         style={styles.topDecor}
       />
 
-      <View style={styles.content}>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.content}>
         {/* Logo area */}
         <Animated.View entering={FadeInDown.delay(100).springify()} style={styles.logoArea}>
           <FloatingCoin />
@@ -219,12 +224,14 @@ export default function PhoneAuthScreen({ navigation }: Props) {
           </Text>
         </Animated.View>
       </View>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
+  scrollContent: { flexGrow: 1, justifyContent: 'center' },
   topDecor: {
     position: 'absolute', top: 0, left: 0, right: 0, height: height * 0.4,
   },
